@@ -105,14 +105,28 @@ cd webflux-mvc
 ./gradlew bootRun
 ```
 
-### 2. Run Benchmark
+### 2. Run Benchmarks
 
+**Two benchmarking options available:**
+
+#### Option A: Python HTTP Client (Fast - ~10 minutes)
 ```bash
-# Wait for all servers to start, then:
 python3 benchmark.py
+python3 analyze_results.py  # Generate report
 ```
 
-The benchmark tests 5 endpoints at 4 concurrency levels (1, 10, 50, 100):
+Good for quick iterations and smoke testing.
+
+#### Option B: WRK Professional Load Testing (Thorough - ~20 minutes)
+```bash
+python3 wrk_benchmark.py
+```
+
+Professional-grade benchmarking with accurate latency measurements. See [WRK_BENCHMARKING_GUIDE.md](WRK_BENCHMARKING_GUIDE.md) for details.
+
+**Recommended: Run both for comprehensive analysis!**
+
+The benchmarks test 5 endpoints at multiple concurrency levels:
 - `/api/simple` - Minimal processing (0ms)
 - `/api/db-query` - 50ms simulated DB query
 - `/api/external-api` - 100ms simulated API call
@@ -121,8 +135,12 @@ The benchmark tests 5 endpoints at 4 concurrency levels (1, 10, 50, 100):
 
 ### 3. View Results
 
+**Python Benchmark Results:**
 ```bash
-# CSV data
+# Auto-generated comprehensive report
+cat BENCHMARK_REPORT.md
+
+# Raw CSV data
 cat benchmark-results/webflux-netty_results.csv
 cat benchmark-results/webflux-tomcat_results.csv
 cat benchmark-results/spring-mvc_results.csv
@@ -130,9 +148,18 @@ cat benchmark-results/spring-mvc_results.csv
 # Resource usage
 cat benchmark-results/resource_usage.csv
 
-# Detailed analysis
-cat BENCHMARK_REPORT.md
+# Detailed technical analysis
 cat DEEP_DIVE_ANALYSIS.md
+```
+
+**WRK Benchmark Results:**
+```bash
+# Professional benchmarking report
+cat wrk-results/WRK_REPORT.md
+
+# Raw JSON data
+cat wrk-results/raw_results.json
+cat wrk-results/summary.json
 ```
 
 ## Endpoints

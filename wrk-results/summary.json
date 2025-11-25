@@ -1,0 +1,20 @@
+{
+  "webflux-netty": {
+    "avg_rps": 16486.498,
+    "total_requests": 9918711,
+    "total_errors": 0,
+    "error_rate": 0.0
+  },
+  "webflux-tomcat": {
+    "avg_rps": 3686.274,
+    "total_requests": 2218469,
+    "total_errors": 672,
+    "error_rate": 0.030291160255112873
+  },
+  "spring-mvc": {
+    "avg_rps": 3734.5834999999997,
+    "total_requests": 2247259,
+    "total_errors": 637,
+    "error_rate": 0.02834564240258911
+  }
+}
