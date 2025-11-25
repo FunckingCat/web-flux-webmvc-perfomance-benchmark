@@ -1,0 +1,4 @@
+server,port,pid,memory_mb,threads,cpu_percent
+webflux-netty,8080,34097,126.52,47,0.0
+webflux-tomcat,8081,34145,408.86,90,0.1
+spring-mvc,8082,81937,460.36,134,0.3
